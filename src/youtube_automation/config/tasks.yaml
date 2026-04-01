@@ -1,0 +1,35 @@
+research_task:
+  description: >
+    Znajdź 3 szokujące fakty na temat: {topic}. 
+    Wybierz z nich JEDEN najlepszy, który nadaje się na wiralowy film Shorts.
+  expected_output: >
+    Jeden szczegółowy, fascynujący fakt opisany w 3-4 zdaniach.
+  agent: researcher
+
+script_task:
+  description: >
+    Na podstawie faktu z poprzedniego zadania, napisz scenariusz na 30-sekundowy Shorts.
+    Wymagania:
+    1. Mocny Hook (np. "Większość ludzi myśli, że..., ale prawda jest inna!").
+    2. Treść podzielona na dokładnie 5 scen.
+    3. Dla każdej sceny podaj DOKŁADNIE 2 angielskie słowa kluczowe do wyszukiwarki wideo.
+  expected_output: >
+    Gotowy skrypt podzielony na sceny. Każda scena musi zawierać: tekst dla lektora oraz słowa kluczowe (wideo).
+  agent: scripter
+
+production_task:
+  description: >
+    BARDZO WAŻNE: Na tym etapie użyj swoich narzędzi (Tools).
+    1. Przekaż tekst lektora do narzędzia TTS (Text-to-Speech).
+    2. Pobierz wideo z Pexels na podstawie słów kluczowych.
+    3. Połącz to w jeden film .mp4.
+  expected_output: >
+    Ścieżka do gotowego pliku .mp4 (np. output/final_short.mp4) oraz status sukcesu.
+  agent: producer
+
+metadata_task:
+  description: >
+    Na podstawie gotowego scenariusza, przygotuj pakiet do publikacji na YouTube.
+  expected_output: >
+    Plik tekstowy zawierający: 1x Tytuł (max 60 znaków), 1x Krótki Opis, 5x Trafnych Hashtagów.
+  agent: social_manager
